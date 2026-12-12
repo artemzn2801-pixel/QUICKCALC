@@ -1,0 +1,647 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #111318;
+    color: #f4f5f7;
+    font-family: Arial, sans-serif;
+    padding: 24px 16px;
+}
+
+.calculator {
+    position: relative;
+    width: 100%;
+    max-width: 370px;
+    margin: 0 auto;
+    padding: 20px;
+    background: #191c23;
+    border: 1px solid #292d36;
+    border-radius: 24px;
+}
+
+h1 {
+    text-align: center;
+    color: #f4f5f7;
+    font-size: 19px;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+.display {
+    min-height: 125px;
+    padding: 18px 4px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+.previous {
+    color: #858b98;
+    font-size: 16px;
+    min-height: 20px;
+}
+
+.current {
+    color: #ffffff;
+    font-size: 46px;
+    font-weight: 500;
+    margin-top: 8px;
+    overflow-wrap: anywhere;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+}
+
+.buttons button {
+    height: 66px;
+    border: 1px solid #303540;
+    border-radius: 16px;
+    background: #252a34;
+    color: #f4f5f7;
+    font-size: 21px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.15s;
+}
+
+.buttons button:hover {
+    background: #343b49;
+}
+
+.buttons button:active {
+    transform: scale(0.96);
+}
+
+.buttons button:nth-child(4n) {
+    background: #293d62;
+    border-color: #354d77;
+    color: #a9c8ff;
+}
+
+.buttons button:first-child {
+    background: #3a2930;
+    border-color: #53343e;
+    color: #ff9eaa;
+}
+
+.buttons button.zero {
+    grid-column: span 2;
+}
+
+/* Кнопка меню */
+
+.menu-button {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    width: 42px;
+    height: 42px;
+    min-height: 42px;
+    padding: 0;
+    border-radius: 12px;
+    background: #252a34;
+    border: 1px solid #303540;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    z-index: 200;
+}
+
+/* Боковое меню */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 270px;
+    height: 100vh;
+    padding: 30px 20px;
+    background: #191c23;
+    border-right: 1px solid #303540;
+    z-index: 400;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+}
+
+.sidebar.open {
+    transform: translateX(0);
+}
+
+.sidebar h2 {
+    margin-bottom: 25px;
+    font-size: 20px;
+}
+
+.menu-item {
+    display: block;
+    width: 100%;
+    height: 48px;
+    margin-bottom: 10px;
+    padding: 0 14px;
+    text-align: left;
+    background: #252a34;
+    border: 1px solid #303540;
+    border-radius: 12px;
+    color: #f4f5f7;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Затемнение фона */
+
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    z-index: 350;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.25s;
+}
+
+.menu-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Окно выбора темы */
+
+.themes-panel {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(300px, calc(100vw - 40px));
+    padding: 22px;
+    background: #191c23;
+    border: 1px solid #303540;
+    border-radius: 18px;
+    box-shadow: 0 15px 50px #0009;
+    z-index: 500;
+}
+
+.themes-panel.show {
+    display: block;
+}
+
+.themes-panel h2 {
+    color: #f4f5f7;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.theme-option {
+    display: block;
+    width: 100%;
+    height: 48px;
+    margin-top: 10px;
+    background: #252a34;
+    border: 1px solid #303540;
+    border-radius: 12px;
+    color: #f4f5f7;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.theme-option.active {
+    border: 2px solid #70a5ff;
+    background: #293d62;
+    color: #ffffff;
+}
+
+/* История */
+
+.history {
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid #303540;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}.history-header h2 {
+    font-size: 18px;
+}
+
+.history-header button {
+    height: 34px;
+    padding: 0 12px;
+    border: 1px solid #303540;
+    border-radius: 9px;
+    background: #252a34;
+    color: #f4f5f7;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px;
+    margin-top: 8px;
+    background: #252a34;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.history-expression {
+    color: #858b98;
+}
+
+.history-result {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.empty-history {
+    color: #858b98;
+    font-size: 14px;
+}
+
+/* СВЕТЛАЯ ТЕМА — SOFT */
+
+body.light {
+    background: #cdd3dd;
+    color: #252b36;
+}
+
+body.light .calculator {
+    background: #e2e6ed;
+    border: 1px solid #b9c1ce;
+    box-shadow: 0 12px 30px rgba(30, 40, 55, 0.12);
+}
+
+body.light h1,
+body.light .current,
+body.light .history-header h2 {
+    color: #252b36;
+}
+
+body.light .display {
+    background: #d7dce5;
+    border-radius: 14px;
+}
+
+body.light .previous,
+body.light .history-expression,
+body.light .empty-history {
+    color: #687386;
+}
+
+body.light .buttons button {
+    background: #d2d8e2;
+    color: #252f40;
+    border: 1px solid #bfc7d4;
+}
+
+body.light .buttons button:hover {
+    background: #c5ceda;
+}
+
+body.light .buttons button:nth-child(4n) {
+    background: #b7c8e5;
+    border-color: #9fb5d9;
+    color: #234575;
+}
+
+body.light .buttons button:first-child {
+    background: #e4c9ce;
+    border-color: #d3aeb6;
+    color: #873e4b;
+}
+
+body.light .history {
+    border-color: #bfc7d4;
+}
+
+body.light .history-item {
+    background: #d7dce5;
+}
+
+body.light .history-result {
+    color: #252b36;
+}
+
+body.light .history-header button {
+    background: #d2d8e2;
+    color: #303b4e;
+    border-color: #bfc7d4;
+}
+
+body.light .menu-button,
+body.light .menu-item {
+    background: #d2d8e2;
+    color: #303b4e;
+    border-color: #bfc7d4;
+}
+
+body.light .sidebar,
+body.light .themes-panel {
+    background: #e2e6ed;
+    border-color: #b9c1ce;
+}
+
+body.light .sidebar h2,
+body.light .themes-panel h2 {
+    color: #252b36;
+}
+
+body.light .theme-option {
+    background: #d2d8e2;
+    color: #252f40;
+    border-color: #bfc7d4;
+}
+
+body.light .theme-option.active {
+    background: #b7c8e5;
+    border: 2px solid #718ebc;
+    color: #234575;
+}
+
+/* AMOLED */
+
+body.amoled {
+    background: #000000;
+    color: #ffffff;
+}
+
+body.amoled .calculator,
+body.amoled .sidebar {
+    background: #000000;
+    border-color: #252525;
+    box-shadow: none;
+}
+
+body.amoled .display {
+    background: #080808;
+}
+
+body.amoled .buttons button {
+    background: #151515;
+    border-color: #292929;
+    color: #ffffff;
+}
+
+body.amoled .buttons button:nth-child(4n) {
+    background: #14294a;
+    border-color: #203d68;
+    color: #a9c8ff;
+}
+
+body.amoled .buttons button:first-child {
+    background: #351c23;
+    border-color: #512b35;
+    color: #ff9eaa;
+}
+
+body.amoled .history {
+    border-color: #252525;
+}
+
+body.amoled .history-item,
+body.amoled .themes-panel {
+    background: #101010;
+    border-color: #292929;
+}
+
+body.amoled .theme-option,
+body.amoled .menu-button,
+body.amoled .menu-item,
+body.amoled .history-header button {
+    background: #151515;
+    color: #ffffff;
+    border-color: #292929;
+}
+
+body.amoled .theme-option.active {
+    background: #14294a;
+    border: 2px solid #70a5ff;
+}
+
+@media (max-width: 400px) {
+    .calculator {
+        padding: 20px;
+    }
+
+    .buttons button {
+        height: 60px;
+    }
+}
+/* КОНВЕРТЕР ДЛИНЫ */
+
+.converter-panel {
+    display: none;
+    width: 100%;
+    margin-top: 20px;
+    padding: 20px;
+    background: #20242d;
+    border: 1px solid #303540;
+    border-radius: 16px;
+}
+
+.converter-panel.show {
+    display: block;
+}
+
+.converter-panel h2 {
+    margin-bottom: 20px;
+    font-size: 20px;
+    color: #f4f5f7;
+}
+
+.converter-panel label {
+    display: block;
+    margin: 14px 0 7px;
+    color: #aeb5c2;
+    font-size: 14px;
+}
+
+.converter-panel input,
+.converter-panel select {
+    width: 100%;
+    height: 45px;
+    padding: 0 12px;
+    background: #252a34;
+    color: #ffffff;
+    border: 1px solid #3a414e;
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+.converter-result {
+    margin-top: 20px;
+    padding: 15px;
+    background: #293d62;
+    border-radius: 12px;
+}
+
+.converter-result span {
+    display: block;
+    color: #b9c9e5;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.converter-result strong {
+    color: #ffffff;
+    font-size: 25px;
+    overflow-wrap: anywhere;
+}
+
+#close-converter {
+    width: 100%;
+    height: 45px;
+    margin-top: 18px;
+    background: #303642;
+    color: #ffffff;
+    border: 1px solid #414957;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* Светлая тема */
+
+body.light .converter-panel {
+    background: #e2e6ed;
+    border-color: #b9c1ce;
+}
+
+body.light .converter-panel h2 {
+    color: #252b36;
+}
+
+body.light .converter-panel label {
+    color: #596579;
+}
+
+body.light .converter-panel input,
+body.light .converter-panel select {
+    background: #d2d8e2;
+    color: #252f40;
+    border-color: #bfc7d4;
+}
+
+body.light .converter-result {
+    background: #b7c8e5;
+}
+
+body.light .converter-result span,
+body.light .converter-result strong {
+    color: #234575;
+}
+
+body.light #close-converter {
+    background: #d2d8e2;
+    color: #252f40;
+    border-color: #bfc7d4;
+}
+
+/* AMOLED */
+
+body.amoled .converter-panel {
+    background: #101010;
+    border-color: #292929;
+}
+
+body.amoled .converter-panel h2 {
+    color: #ffffff;
+}
+
+body.amoled .converter-panel input,
+body.amoled .converter-panel select {
+    background: #151515;
+    color: #ffffff;
+    border-color: #292929;
+}
+
+body.amoled .converter-result {
+    background: #14294a;
+}
+
+body.amoled #close-converter {
+    background: #151515;
+    color: #ffffff;
+    border-color: #292929;
+}
+/* ОКНО О ПРИЛОЖЕНИИ */
+
+#about-panel {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: calc(100% - 40px);
+    max-width: 350px;
+    max-height: 80vh;
+    overflow-y: auto;
+    margin: 0;
+    z-index: 600;
+    padding: 26px;
+    background: #191c23;
+    border: 1px solid #303642;
+    border-radius: 20px;
+}
+
+#about-panel h2 {
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+#about-panel p {
+    color: #b5bdca;
+    line-height: 1.6;
+    margin-bottom: 14px;
+}
+
+#about-panel ul {
+    padding-left: 20px;
+    color: #dce1ea;
+    line-height: 2;
+}
+
+#about-panel #close-about {
+    width: 100%;
+    margin-top: 20px;
+    height: 45px;
+    border: 1px solid #414957;
+    border-radius: 10px;
+    background: #303642;
+    color: white;
+    cursor: pointer;
+}
+
+/* Светлая тема */
+
+body.light #about-panel {
+    background: #e2e6ed;
+    border-color: #b9c1ce;
+}
+
+body.light #about-panel p,
+body.light #about-panel ul {
+    color: #303b4e;
+}
+
+/* AMOLED */
+
+body.amoled #about-panel {
+    background: #050505;
+    border-color: #292929;
+}

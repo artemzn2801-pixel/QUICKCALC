@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QUICKCALC</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="calculator">
+
+        <button class="menu-button" id="menu-button" aria-label="Открыть меню">☰</button>
+
+        <aside class="sidebar" id="sidebar">
+            <h2>QUICKCALC</h2>
+            <button class="menu-item">Главная</button>
+            <button class="menu-item" id="themes-button">Темы</button>
+            <button class="menu-item" id="modes-button">Конвертер длины</button>
+            <button class="menu-item" id="mass-button">Конвертер массы</button>
+            <button class="menu-item" id="about-button">О приложении</button>
+        </aside>
+
+        <div class="menu-overlay" id="menu-overlay"></div>
+
+        <section class="themes-panel" id="themes-panel">
+            <h2>Выбор темы</h2>
+            <button class="theme-option" data-theme="dark">Тёмная</button>
+            <button class="theme-option" data-theme="light">Светлая</button>
+            <button class="theme-option" data-theme="amoled">AMOLED</button>
+        </section>
+        <section class="converter-panel" id="about-panel">
+    <h2>О QUICKCALC</h2>
+
+    <p>QUICKCALC — удобный и простой калькулятор.</p>
+
+    <p><strong>Версия:</strong> 1.0</p>
+
+    <p><strong>Возможности:</strong></p>
+    <ul>
+        <li>Обычный калькулятор</li>
+        <li>История вычислений</li>
+        <li>Несколько тем оформления</li>
+        <li>Конвертер длины</li>
+        <li>Конвертер массы</li>
+    </ul>
+
+    <p>Спасибо, что используете QUICKCALC!</p>
+
+    <button id="close-about">Назад</button>
+</section>
+
+        <h1>QUICKCALC</h1>
+<section class="converter-panel" id="converter-panel">
+    <h2>Конвертер длины</h2>
+
+    <label for="length-value">Значение</label>
+    <input type="number" id="length-value" value="1">
+
+    <label for="length-from">Из</label>
+    <select id="length-from">
+        <option value="mm">Миллиметры</option>
+        <option value="cm">Сантиметры</option>
+        <option value="m" selected>Метры</option>
+        <option value="km">Километры</option>
+        <option value="in">Дюймы</option>
+        <option value="ft">Футы</option>
+        <option value="yd">Ярды</option>
+        <option value="mi">Мили</option>
+    </select>
+
+    <label for="length-to">В</label>
+    <select id="length-to">
+        <option value="mm">Миллиметры</option>
+        <option value="cm">Сантиметры</option>
+        <option value="m">Метры</option>
+        <option value="km">Километры</option>
+        <option value="in">Дюймы</option>
+        <option value="ft">Футы</option>
+        <option value="yd">Ярды</option>
+        <option value="mi">Мили</option>
+    </select>
+
+    <div class="converter-result">
+        <span>Результат</span>
+        <strong id="length-result">1</strong>
+    </div>
+
+    <button id="close-converter">Назад</button>
+</section>
+<section class="converter-panel" id="mass-panel">
+    <h2>Конвертер массы</h2>
+
+    <label for="mass-value">Значение</label>
+    <input type="number" id="mass-value" value="1">
+
+    <label for="mass-from">Из</label>
+    <select id="mass-from">
+        <option value="mg">Миллиграммы</option>
+        <option value="g" selected>Граммы</option>
+        <option value="kg">Килограммы</option>
+        <option value="t">Тонны</option>
+        <option value="lb">Фунты</option>
+    </select>
+
+    <label for="mass-to">В</label>
+    <select id="mass-to">
+        <option value="mg">Миллиграммы</option>
+        <option value="g">Граммы</option>
+        <option value="kg" selected>Килограммы</option>
+        <option value="t">Тонны</option>
+        <option value="lb">Фунты</option>
+    </select>
+
+    <div class="converter-result">
+        <span>Результат</span>
+        <strong id="mass-result">0,001</strong>
+    </div>
+
+    <button id="close-mass">Назад</button>
+</section>
+        <section class="display">
+            <div class="previous"></div>
+            <div class="current">0</div>
+        </section>
+
+        <section class="buttons">
+            <button>AC</button>
+            <button>±</button>
+            <button>%</button>
+            <button>÷</button>
+
+            <button>7</button>
+            <button>8</button>
+            <button>9</button>
+            <button>×</button>
+
+            <button>4</button>
+            <button>5</button>
+            <button>6</button>
+            <button>−</button>
+
+            <button>1</button>
+            <button>2</button>
+            <button>3</button>
+            <button>+</button>
+
+            <button class="zero">0</button>
+            <button>.</button>
+            <button>=</button>
+        </section>
+
+        <section class="history">
+            <div class="history-header">
+                <h2>История</h2>
+                <button id="clear-history">Очистить</button>
+            </div>
+
+            <div id="history-list">
+                <p class="empty-history">Пока пусто</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
